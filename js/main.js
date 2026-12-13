@@ -1,6 +1,21 @@
-// ---------- 1. Subtitle (from Day 1) ----------
-const subtitle = document.getElementById("subtitle");
-subtitle.textContent = "The Chairman's Year · " + SITE.chairmanYear;
+// ---------- 1. Name tag under the portrait ----------
+document.getElementById("chairman-name").textContent = SITE.chairmanName;
+document.getElementById("chairman-term").textContent = "Chairman · " + SITE.term;
+
+// ---------- 1b. The four highlights ----------
+const glance = document.getElementById("glance");
+
+glance.innerHTML = GLANCE.map((item) => {
+  const gold = item.gold ? "gold" : "";
+  return `
+    <div class="stat">
+      <span class="stat-icon ${gold}">${icon(item.icon, 24)}</span>
+      <div>
+        <div class="stat-big ${gold}">${item.big}</div>
+        <div class="stat-small">${item.small}</div>
+      </div>
+    </div>`;
+}).join("");
 
 // ---------- 2. Build the navbar links from data.js ----------
 const navLinks = document.getElementById("nav-links");

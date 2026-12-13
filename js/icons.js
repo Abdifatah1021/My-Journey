@@ -11,6 +11,8 @@ const ICONS = {
   image: '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
   menu: '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
   x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  sparkle: '<path d="M11.02 2.81a1 1 0 0 1 1.96 0l1.05 5.56a2 2 0 0 0 1.6 1.6l5.55 1.05a1 1 0 0 1 0 1.96l-5.56 1.05a2 2 0 0 0-1.59 1.6l-1.05 5.55a1 1 0 0 1-1.96 0l-1.05-5.56a2 2 0 0 0-1.6-1.59l-5.55-1.05a1 1 0 0 1 0-1.96l5.56-1.05a2 2 0 0 0 1.59-1.6z"/>',
+  video: '<path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.42V7.87a.5.5 0 0 0-.75-.43L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
 };
 
 // Returns the full <svg> for an icon, ready to put in the page.

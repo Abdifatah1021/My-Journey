@@ -28,15 +28,36 @@
     </div>
   </header>
 
-  <main id="top" class="wrap">
-    <section class="hero">
-      <span class="pill"><span class="dot"></span>Science Club · Scientific Life · Pharo Secondary School</span>
-      <h1 class="display">The year the Exhibition <span class="u-gold">finally happened.</span></h1>
-      <p id="subtitle" class="lead">The Chairman's Year · 2023–2024</p>
-      <div class="actions">
-        <a href="#message" class="btn btn-gold">Read my message</a>
-        <a href="#members" class="btn btn-ghost">Meet the members</a>
+  <main>
+        <section class="hero" id="top">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-year" aria-hidden="true">23/24</div>
+
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <span class="pill rise"><span class="dot"></span>Science Club · Scientific Life · Pharo Secondary School</span>
+          <h1 class="display rise d1">The year the Exhibition <span class="u-gold">finally happened.</span></h1>
+          <p class="lead rise d2">Planned since 2020 and held for the first time in 2023–2024. This is the story of my year as Chairman: the team that ran the club, the activities we held, what we won, and the members who made it happen.</p>
+          <div class="actions rise d3">
+            <a href="#message" class="btn btn-gold">Read my message</a>
+            <a href="#members" class="btn btn-ghost">Meet the members</a>
+          </div>
+        </div>
+
+        <div class="hero-photo rise d2">
+          <div class="portrait">
+            <img src="media/chairman.jpg" alt="Portrait of the Chairman" onerror="this.remove()">
+          </div>
+          <div class="name-tag">
+            <strong id="chairman-name"></strong>
+            <span id="chairman-term"></span>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <section class="glance">
+      <div class="wrap glance-grid" id="glance"></div>
     </section>
 
     <!-- TEMPORARY: empty chapters so the links have somewhere to jump. We replace them one by one. -->

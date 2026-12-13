@@ -131,15 +131,157 @@ a:focus-visible, button:focus-visible {
   outline-offset: 3px;
 }
 
-/* ============ 8. Opening section (first version) ============ */
+/* ============ 13. Opening section ============ */
 .hero {
-  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+/* soft gold light in the top right */
+.hero::before {
+  content: "";
+  position: absolute;
+  right: -200px;
+  top: -260px;
+  width: 900px;
+  height: 900px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 179, 61, 0.18), transparent 65%);
+  pointer-events: none;
+}
+
+/* faint grid that fades out at the edges */
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 10%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 10%, transparent 70%);
+}
+
+/* the big outlined 23/24 */
+.hero-year {
+  position: absolute;
+  right: -24px;
+  top: 90px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 330px;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #34324A;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 56px;
+  align-items: center;
+  min-height: calc(100vh - 77px);
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+
+.hero-text {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: flex-start;
   gap: 28px;
-  padding: 96px 0;
+}
+.hero-text .lead { color: var(--text); }
+
+.hero-photo { position: relative; }
+
+.portrait {
+  height: 560px;
+  border-radius: 28px;
+  border: 1px solid var(--line-strong);
+  overflow: hidden;
+  background-color: var(--surface);
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 12px);
+}
+.portrait img { width: 100%; height: 100%; object-fit: cover; }
+
+.name-tag {
+  position: absolute;
+  left: -28px;
+  bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  background: var(--bg);
+  border: 1px solid #5A4316;
+  border-radius: 18px;
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.8);
+}
+.name-tag strong { font-family: var(--font-display); font-size: 20px; }
+.name-tag span { font-size: 13px; font-weight: 600; color: var(--gold); }
+
+/* ============ 14. The four highlights ============ */
+.glance { background: var(--surface); border-bottom: 1px solid var(--line); }
+.glance-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 36px 28px;
+  border-left: 1px solid var(--line);
+}
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+}
+.stat-big {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1;
+}
+.stat-small { margin-top: 6px; font-size: 14px; color: var(--text-muted); }
+.stat-icon.gold, .stat-big.gold { color: var(--gold); }
+
+/* ============ 15. Slide-up animation when the page opens ============ */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.d1 { animation-delay: 0.1s; }
+.d2 { animation-delay: 0.2s; }
+.d3 { animation-delay: 0.3s; }
+
+/* ============ 16. Opening section on phones ============ */
+@media (max-width: 860px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    min-height: 0;
+    padding-top: 56px;
+    padding-bottom: 64px;
+  }
+  .hero-year { font-size: 150px; top: auto; bottom: 40px; }
+  .portrait { height: 420px; }
+  .name-tag { left: 16px; }
+  .glance-grid { grid-template-columns: 1fr 1fr; }
+  .stat { padding: 24px 16px; border-left: 0; border-top: 1px solid var(--line); }
 }
 
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
