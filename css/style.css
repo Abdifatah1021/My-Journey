@@ -1,6 +1,160 @@
+/* ============ 1. Design tokens: every colour and font in one place ============ */
+:root {
+  --bg: #13121A;
+  --surface: #1C1B26;
+  --line: #2F2D3D;
+  --line-strong: #3A3850;
+  --text: #EDEDF3;
+  --text-soft: #C3C3CC;
+  --text-muted: #A3A2B0;
+  --gold: #F2B33D;
+  --gold-hover: #FFC94D;
+  --gold-dark: #1A1408;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+}
+
+/* ============ 2. Base ============ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
-  background: #13121A;
-  color: #EDEDF3;
-  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, video { display: block; max-width: 100%; }
+
+/* ============ 3. Custom scrollbar + text selection ============ */
+html { scrollbar-color: var(--line-strong) var(--bg); scrollbar-width: thin; }
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
+  border: 3px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+::selection { background: var(--gold); color: var(--gold-dark); }
+
+/* ============ 4. Layout ============ */
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ============ 5. Text styles ============ */
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(48px, 7vw, 96px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.lead {
+  font-size: 19px;
+  color: var(--text-soft);
+  max-width: 600px;
+  margin: 0;
+}
+
+.u-gold {
+  background-image: linear-gradient(var(--gold), var(--gold));
+  background-size: 100% 0.12em;
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+}
+
+/* ============ 6. Small pieces ============ */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* ============ 7. Buttons ============ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+
+.btn-gold { background: var(--gold); color: var(--gold-dark); }
+.btn-gold:hover { background: var(--gold-hover); }
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+.btn-ghost:hover { border-color: var(--gold); }
+
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ============ 8. Opening section (first version) ============ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 28px;
+  padding: 96px 0;
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ============ 9. Phones ============ */
+@media (max-width: 860px) {
+  .wrap { padding: 0 20px; }
+  .lead { font-size: 17px; }
+}
+
+/* ============ 10. People who turn animations off ============ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
