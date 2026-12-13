@@ -13,19 +13,45 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main class="wrap">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand">
+        <img src="media/logo.png" alt="Science Club logo" width="44" height="44">
+        <span class="brand-text"><strong>Science Club</strong><span>2023–2024</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Chapters"></nav>
+
+      <a href="#gallery" class="btn btn-gold btn-sm nav-cta">Photos &amp; videos</a>
+      <button class="nav-toggle" id="nav-toggle" type="button"
+              aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"></button>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
     <section class="hero">
       <span class="pill"><span class="dot"></span>Science Club · Scientific Life · Pharo Secondary School</span>
-      <h1 class="display">The year we wrote <span class="u-gold">a new history.</span></h1>
+      <h1 class="display">The year the Exhibition <span class="u-gold">finally happened.</span></h1>
       <p id="subtitle" class="lead">The Chairman's Year · 2023–2024</p>
       <div class="actions">
         <a href="#message" class="btn btn-gold">Read my message</a>
         <a href="#members" class="btn btn-ghost">Meet the members</a>
       </div>
     </section>
+
+    <!-- TEMPORARY: empty chapters so the links have somewhere to jump. We replace them one by one. -->
+    <section id="message" class="temp">01 · Message</section>
+    <section id="team" class="temp">02 · Team</section>
+    <section id="achievements" class="temp">03 · Achievements</section>
+    <section id="goals" class="temp">04 · Goals</section>
+    <section id="activities" class="temp">05 · Activities</section>
+    <section id="timeline" class="temp">06 · Timeline</section>
+    <section id="members" class="temp">07 · Members</section>
+    <section id="gallery" class="temp">08 · Photos &amp; videos</section>
   </main>
 
   <script src="js/data.js"></script>
+  <script src="js/icons.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
