@@ -61,7 +61,38 @@
     </section>
 
     <!-- TEMPORARY: empty chapters so the links have somewhere to jump. We replace them one by one. -->
-    <section id="message" class="temp">01 · Message</section>
+        <section id="message" class="sec message">
+      <div class="wrap message-grid">
+
+        <div class="m-side">
+          <div class="m-photo-wrap">
+            <div class="m-frame" aria-hidden="true"></div>
+            <div class="m-photo">
+              <img src="media/chairman.jpg" alt="The Chairman" onerror="this.remove()">
+            </div>
+          </div>
+        </div>
+
+        <article class="m-text">
+          <p class="chap"><b>01</b><i></i>A word from the Chairman</p>
+          <svg width="56" height="44" viewBox="0 0 56 44" fill="#F2B33D" aria-hidden="true">
+            <path d="M0 44V26C0 11 8 2 22 0l3 6C16 9 12 14 12 22h10v22zm31 0V26C31 11 39 2 53 0l3 6c-9 3-13 8-13 16h10v22z"/>
+          </svg>
+          <p class="m-opening" id="m-opening"></p>
+          <p class="m-preview" id="m-preview"></p>
+          <div class="m-full" id="m-full"></div>
+          <div class="m-sign">
+            <div class="m-signature">
+              <strong id="m-name"></strong>
+              <span>Chairman, Science Club · <span id="m-term"></span></span>
+            </div>
+            <button type="button" class="btn btn-gold" id="m-toggle"
+                    aria-expanded="false" aria-controls="m-full"></button>
+          </div>
+        </article>
+
+      </div>
+    </section>
     <section id="team" class="temp">02 · Team</section>
     <section id="achievements" class="temp">03 · Achievements</section>
     <section id="goals" class="temp">04 · Goals</section>

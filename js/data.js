@@ -22,3 +22,13 @@ const GLANCE = [
   { big: "2",         small: "Documentaries on location", icon: "video" },
   { big: "10",        small: "Heads of department",       icon: "users" },
 ];
+// Your message. "opening" is shown large; "paragraphs" is the rest, one string per paragraph.
+const MESSAGE = {
+  opening: "Your opening lines go here: the one or two sentences you most want every visitor to read.",
+  paragraphs: [
+    "Paragraph one. Tell the story of the year in your own words: how it started and what you wanted to change.",
+    "Paragraph two. The moments you will never forget, like the night of the first Exhibition or the day we were named Best Club.",
+    "Paragraph three. The people you want to thank: the heads, the members, the teachers and everyone behind the scenes.",
+    "Final paragraph. What you hope the next Chairman and the members carry on after you.",
+  ],
+};

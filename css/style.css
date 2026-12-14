@@ -414,3 +414,135 @@ section[id] { scroll-margin-top: 84px; }
   font-family: var(--font-display);
   font-size: 32px;
 }
+/* ============ 17. Chapters (shared by every section) ============ */
+.sec { padding: 128px 0; }
+
+.chap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.chap b { font-family: var(--font-display); font-size: 15px; letter-spacing: 0; color: var(--gold); }
+.chap i { display: block; width: 40px; height: 1px; background: #4A475F; }
+
+/* ============ 18. Message ============ */
+.message-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.m-side { display: flex; flex-direction: column; gap: 28px; }
+.m-photo-wrap { position: relative; }
+
+.m-frame {
+  position: absolute;
+  inset: 20px -20px -20px 20px;
+  border: 1px solid #5A4316;
+  border-radius: 28px;
+}
+
+.m-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 28px;
+  border: 1px solid var(--line-strong);
+  overflow: hidden;
+  background-color: var(--surface);
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 12px);
+}
+.m-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.m-text { display: flex; flex-direction: column; gap: 24px; }
+
+.m-opening {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.m-preview {
+  margin: 0;
+  max-height: 88px;
+  overflow: hidden;
+  font-size: 18px;
+  color: var(--text-soft);
+  -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent);
+  mask-image: linear-gradient(180deg, #000 30%, transparent);
+}
+
+.m-full { display: none; }
+.m-full p {
+  margin: 0 0 20px;
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--text-soft);
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.m-sign {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+
+/* ---- When the message is OPEN (the section gets the class "open") ---- */
+.message.open .message-grid { align-items: start; }
+.message.open .m-side { position: sticky; top: 112px; }
+.message.open .m-preview { display: none; }
+.message.open .m-full { display: block; }
+
+@keyframes popPhoto {
+  0%   { opacity: 0; transform: scale(0.88) rotate(-4deg); }
+  60%  { opacity: 1; transform: scale(1.02) rotate(0.6deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes frameIn {
+  from { opacity: 0; transform: translate(-24px, -24px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes nameIn {
+  from { opacity: 0; transform: translateX(-32px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.message.open .m-photo { animation: popPhoto 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.message.open .m-frame { animation: frameIn 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s both; border-color: var(--gold); }
+
+/* Your signature under the message */
+.m-signature { display: flex; flex-direction: column; gap: 4px; }
+.m-signature strong {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.m-signature span { font-size: 14px; font-weight: 600; color: var(--gold); }
+.m-signature span span { color: var(--text-muted); font-weight: 400; }
+
+/* When the message opens, the signature slides in after the paragraphs */
+.message.open .m-signature { animation: nameIn 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.9s both; }
+
+
+/* ============ 19. Message on phones ============ */
+@media (max-width: 860px) {
+  .sec { padding: 80px 0; }
+  .message-grid { grid-template-columns: 1fr; gap: 48px; }
+  .message.open .m-side { position: static; }
+  .m-opening { font-size: 22px; }
+}

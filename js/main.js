@@ -49,3 +49,37 @@ navLinks.addEventListener("click", (event) => {
     setMenu(false);
   }
 });
+// ---------- 4. The Chairman's message ----------
+const messageSection = document.getElementById("message");
+const messageToggle = document.getElementById("m-toggle");
+
+// Fill in the text from data.js
+document.getElementById("m-opening").textContent = MESSAGE.opening;
+document.getElementById("m-preview").textContent = MESSAGE.paragraphs[0];
+document.getElementById("m-name").textContent = SITE.chairmanName;
+document.getElementById("m-term").textContent = SITE.term;
+
+// Every paragraph, each one appearing a little after the one before
+document.getElementById("m-full").innerHTML = MESSAGE.paragraphs
+  .map((text, i) => `<p style="animation-delay: ${0.35 + i * 0.15}s">${text}</p>`)
+  .join("");
+
+function setMessage(open) {
+  messageSection.classList.toggle("open", open);
+  messageToggle.setAttribute("aria-expanded", open);
+  messageToggle.innerHTML = open
+    ? `Show less ${icon("chevronUp")}`
+    : `Read more ${icon("chevronDown")}`;
+}
+
+setMessage(false); // start closed
+
+messageToggle.addEventListener("click", () => {
+  const isOpen = messageSection.classList.contains("open");
+  setMessage(!isOpen);
+
+  // After closing, scroll back to the top of the message
+  if (isOpen) {
+    messageSection.scrollIntoView({ behavior: "smooth" });
+  }
+});
