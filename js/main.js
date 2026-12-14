@@ -83,3 +83,67 @@ messageToggle.addEventListener("click", () => {
     messageSection.scrollIntoView({ behavior: "smooth" });
   }
 });
+
+// ---------- 5. Helpers: used for the team now, and the members later ----------
+
+// "Amina Ali Hassan" → "AA"
+function initials(name) {
+  return name
+    .split(" ")
+    .filter((word) => word !== "")
+    .slice(0, 2)
+    .map((word) => word[0].toUpperCase())
+    .join("");
+}
+
+// A photo if there is one, otherwise the person's initials
+function photoOrInitials(photo, name) {
+  if (photo) {
+    return `<img src="${photo}" alt="${name}" loading="lazy">`;
+  }
+  return `<span class="initials">${initials(name)}</span>`;
+}
+
+// ---------- 6. The team ----------
+
+// The Chairlady
+document.getElementById("chairlady").innerHTML = `
+  <div class="photo-box chairlady-photo">${photoOrInitials(CHAIRLADY.photo, CHAIRLADY.name)}</div>
+  <div class="chairlady-text">
+    <span class="tag-gold">Chairlady</span>
+    <strong>${CHAIRLADY.name}</strong>
+    <p>${CHAIRLADY.text}</p>
+  </div>`;
+
+// One card for one head
+function headCard(head) {
+  const dept = DEPARTMENTS[head.dept];
+  return `
+    <article class="card head-card ${head.dept === "heads" ? "head-lead" : ""}">
+      <div class="photo-box head-photo">${photoOrInitials(head.photo, head.name)}</div>
+      <div class="head-body">
+        <span class="head-dept">${icon(dept.icon, 16)} Head of ${dept.name}</span>
+        <strong>${head.name}</strong>
+        <p>${dept.job}</p>
+      </div>
+    </article>`;
+}
+
+// Both sides, each with its row of five cards
+// As many columns as the longest side has heads (6 boys, 5 girls → 6),
+// so every card is the same size on both rows.
+const columns = Math.max(HEADS.boys.length, HEADS.girls.length);
+const sides = [
+  { label: "Boys' side",  heads: HEADS.boys },
+  { label: "Girls' side", heads: HEADS.girls },
+];
+
+document.getElementById("heads").innerHTML = sides
+  .map((side) => `
+    <div class="heads-side">
+      <p class="side-label">${side.label}</p>
+      <div class="heads-grid" style="--cols: ${columns}">
+        ${side.heads.map(headCard).join("")}
+      </div>
+    </div>`)
+  .join("");

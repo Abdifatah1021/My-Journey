@@ -546,3 +546,118 @@ section[id] { scroll-margin-top: 84px; }
   .message.open .m-side { position: static; }
   .m-opening { font-size: 22px; }
 }
+
+/* ============ 20. Chapter headings (shared) ============ */
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+.sec-head > div { max-width: 680px; display: flex; flex-direction: column; gap: 16px; }
+
+.h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(34px, 4vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.sec-intro { max-width: 420px; margin: 0; color: var(--text-soft); }
+
+/* ============ 21. Cards, photo boxes and tags (shared) ============ */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+
+.photo-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.03);
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 12px);
+}
+.photo-box img { width: 100%; height: 100%; object-fit: cover; }
+
+.initials {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: -0.02em;
+  color: var(--gold);
+}
+
+.tag-gold {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #3A2A0E;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ============ 22. The team ============ */
+.chairlady {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 24px;
+  margin-bottom: 40px;
+}
+.chairlady-photo { width: 120px; height: 120px; flex: none; border-radius: 50%; }
+.chairlady-text { display: flex; flex-direction: column; gap: 6px; }
+.chairlady-text strong { font-family: var(--font-display); font-size: 26px; }
+.chairlady-text p { margin: 0; font-size: 15px; color: var(--text-soft); }
+
+.heads-side + .heads-side { margin-top: 40px; }
+
+.side-label {
+  margin: 0 0 16px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.heads-grid { display: grid; grid-template-columns: repeat(var(--cols, 5), 1fr); gap: 16px; }
+
+.head-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.head-card:hover { transform: translateY(-4px); border-color: #5A4316; }
+
+.head-lead {
+  border-color: #5A4316;
+  background: linear-gradient(160deg, #2B2210, var(--surface) 70%);
+}
+
+.head-photo { aspect-ratio: 1 / 1; }
+
+.head-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.head-dept { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--gold); }
+.head-body strong { font-family: var(--font-display); font-size: 18px; }
+.head-body p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+
+/* ============ 23. Team on smaller screens ============ */
+@media (max-width: 1100px) {
+  .heads-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 860px) {
+  .sec-head { flex-direction: column; align-items: flex-start; }
+  .heads-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .chairlady { flex-direction: column; align-items: flex-start; }
+}
