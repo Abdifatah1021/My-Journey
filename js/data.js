@@ -4,23 +4,13 @@ const SITE = {
   term: "21 Aug 2023 – 23 Aug 2024",
 };
 
-// The navbar links, in the same order as the chapters on the page.
+// The navbar links: the short names in the lilac capsule.
 const NAV_LINKS = [
-  { label: "Message",      href: "#message",      icon: "user" },
-  { label: "Team",         href: "#team",         icon: "users" },
-  { label: "Achievements", href: "#achievements", icon: "trophy" },
-  { label: "Goals",        href: "#goals",        icon: "flag" },
-  { label: "Activities",   href: "#activities",   icon: "flask" },
-  { label: "Timeline",     href: "#timeline",     icon: "calendar" },
-  { label: "Members",      href: "#members",      icon: "cap" },
-  { label: "Gallery",      href: "#gallery",      icon: "image" },
-];
-// The four highlights under the opening section.
-const GLANCE = [
-  { big: "Best Club", small: "Named 26 March 2024",       icon: "trophy",  gold: true },
-  { big: "1st",       small: "Science Exhibition Day",    icon: "sparkle" },
-  { big: "2",         small: "Documentaries on location", icon: "video" },
-  { big: "10",        small: "Heads of department",       icon: "users" },
+  { label: "Message",  href: "#message" },
+  { label: "Team",     href: "#team" },
+  { label: "Wins",     href: "#achievements" },
+  { label: "Calendar", href: "#timeline" },
+  { label: "Members",  href: "#members" },
 ];
 // Your message. "opening" is shown large; "paragraphs" is the rest, one string per paragraph.
 const MESSAGE = {
@@ -43,14 +33,12 @@ const CHAIRLADY = {
 const DEPARTMENTS = {
   heads:       { name: "Heads",       icon: "users",     job: "Led all the heads of department and kept every department working together." },
   sessions:    { name: "Sessions",    icon: "megaphone", job: "Planned and hosted the club sessions." },
-  ict:         { name: "ICT",         icon: "monitor",   job: "Ran the club online, prepared all the slides, videos and posts for the club." },
+  ict:         { name: "ICT",         icon: "monitor", image: "media/icons/ict.png",   job: "Ran the club online and prepared all the slides, videos and posts." },
   exams:       { name: "Exams",       icon: "file",      job: "Wrote and marked every competition exam." },
-  finance:     { name: "Finance",     icon: "coins",     job: "Kept the budget for prizes for the events and sessions of the club." },
-  experiments: { name: "Experiments", icon: "flask",     job: "Prepared the lab and the live experiments which is presented infront of the whole school." },
+  finance:     { name: "Finance",     icon: "coins",   image: "media/icons/finance.png",   job: "Kept the budget for prizes for the events and sessions of the club." },
+  experiments: { name: "Experiments", icon: "flask",  image: "media/icons/experiments.png",   job: "Prepared the lab and the live experiments presented in front of the whole school." },
 };
 
-// The ten heads. "dept" must match a key in DEPARTMENTS above.
-// "photo" stays empty ("") until you add the file, e.g. "media/heads/ahmed.jpg".
 const HEADS = {
   boys: [
     { dept: "heads",    name: "Abdiaziz Abdirahman", photo: "media/heads/YARYARO.jpg" },
@@ -67,4 +55,42 @@ const HEADS = {
     { dept: "finance",     name: "Rahma Hazzan Abdi", photo: "media/heads/Rahma .jpg" },
     { dept: "experiments", name: "Iqbal Mohamed", photo: "media/heads/iqbal.jpg" },
   ],
+};
+// ---------- Achievements ----------
+const ACHIEVEMENTS = {
+  main: {
+    title: "Best Club",
+    date: "26 March 2024",
+    text: "Named Best Club of the Year: one of the seven Best Club titles in the club's history.",
+  },
+  others: [
+    { icon: "sparkle", tag: "First ever",    title: "The first Science Exhibition Day & Night",
+      text: "Planned since 2020 and held for the first time on 21 February 2024: a day of challenges and a night of experiments and awards." },
+    { icon: "medal",   tag: "New tradition", title: "Nobel Prize crowned on stage",
+      text: "The Scientist of the Year used to be announced at a club session. From this year, the trophy is presented at Exhibition Night." },
+    { icon: "award",   tag: "First ever",    title: "First female Scientist of the Year",
+      text: "For the first time, a girl won the Nobel Prize, the club's biggest competition." },
+    { icon: "camera",  tag: "On location",   title: "Two documentaries",
+      text: "Filmed in December 2023: at the WHO centre in Hargeisa on 18 December, and at Pharo Construction on 27 December." },
+  ],
+};
+
+// ---------- Goals ----------
+// status must be one of: "done", "part", "next"
+const GOALS = [
+  { status: "done", title: "Hold the first Science Exhibition Day",
+    text: "The club had planned it since 2020. This year it finally happened, day and night." },
+  { status: "done", title: "Your second goal, in one line",
+    text: "A sentence or two on what you did about it." },
+  { status: "part", title: "Your third goal, in one line",
+    text: "What got done, and what is still left." },
+  { status: "next", title: "Your fourth goal, in one line",
+    text: "What you would like the next Chairman to pick up." },
+];
+
+// The words shown for each status
+const STATUS_LABELS = {
+  done: "Achieved",
+  part: "Partly done",
+  next: "For the next team",
 };

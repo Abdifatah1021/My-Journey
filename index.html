@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My journey · Science Club 2023–2024</title>
 
-  <!-- Fonts from Google Fonts -->
+  <!-- Fonts from Google Fonts: Fredoka for headings, Nunito for text -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -17,101 +17,118 @@
     <div class="wrap nav-inner">
       <a href="#top" class="brand">
         <img src="media/logo.png" alt="Science Club logo" width="44" height="44">
-        <span class="brand-text"><strong>Science Club</strong><span>2023–2024</span></span>
+        <strong>Science Club</strong>
       </a>
 
       <nav class="nav-links" id="nav-links" aria-label="Chapters"></nav>
 
-      <a href="#gallery" class="btn btn-gold btn-sm nav-cta">Photos &amp; videos</a>
+      <a href="#gallery" class="btn btn-yellow btn-sm nav-cta">Photos &amp; videos</a>
       <button class="nav-toggle" id="nav-toggle" type="button"
               aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"></button>
     </div>
   </header>
 
   <main>
-        <section class="hero" id="top">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
-      <div class="hero-year" aria-hidden="true">23/24</div>
-
+    <!-- OPENING: the portrait in a purple blob, shapes bobbing around -->
+    <section class="hero dots" id="top">
       <div class="wrap hero-grid">
         <div class="hero-text">
-          <span class="pill rise"><span class="dot"></span>Science Club · Scientific Life · Pharo Secondary School</span>
-          <h1 class="display rise d1">The year the Exhibition <span class="u-gold">finally happened.</span></h1>
-          <p class="lead rise d2">Planned since 2020 and held for the first time in 2023–2024. This is the story of my year as Chairman: the team that ran the club, the activities we held, what we won, and the members who made it happen.</p>
+          <span class="kick rise"><span class="ball" style="width: 10px; height: 10px; border: 0"></span>Science Club · Scientific Life</span>
+          <h1 class="hero-title rise d1">The year the Exhibition <span class="mark">finally</span> <span class="purple">happened!</span></h1>
+          <p class="lead rise d2">Planned since 2020 and held for the first time in 2023–2024. Here is my year as Chairman of the Science Club at Pharo Secondary School.</p>
           <div class="actions rise d3">
-            <a href="#message" class="btn btn-gold">Read my message</a>
-            <a href="#members" class="btn btn-ghost">Meet the members</a>
+            <a href="#message" class="btn btn-purple">Read my message</a>
+            <a href="#members" class="btn btn-white">Meet the members</a>
           </div>
         </div>
 
-        <div class="hero-photo rise d2">
-          <div class="portrait">
+        <div class="hero-art rise d2">
+          <svg class="hero-blob" viewBox="0 0 500 500" aria-hidden="true">
+            <path d="M421 92c52 60 62 158 22 235-40 78-128 136-214 130-87-6-171-76-197-158C6 217 38 123 104 70 171 17 271 5 333 26c40 13 64 41 88 66z" fill="#7B45F0"/>
+          </svg>
+          <div class="hero-portrait">
             <img src="media/chairman.jpg" alt="Portrait of the Chairman" onerror="this.remove()">
           </div>
-          <div class="name-tag">
+          <span class="shape tri bob" style="--r: -10deg; left: 4%; top: 8%;" aria-hidden="true"></span>
+          <span class="shape ball bob2" style="right: 4%; top: 14%; width: 62px; height: 62px;" aria-hidden="true"></span>
+          <span class="shape box bob3" style="--r: 18deg; right: 10%; bottom: 12%; width: 54px; height: 54px;" aria-hidden="true"></span>
+          <span class="shape ring bob" style="left: 10%; bottom: 16%; width: 38px; height: 38px;" aria-hidden="true"></span>
+          <div class="card name-tag">
             <strong id="chairman-name"></strong>
-            <span id="chairman-term"></span>
+            <span>Chairman</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="glance">
-      <div class="wrap glance-grid" id="glance"></div>
-    </section>
-
-    <!-- TEMPORARY: empty chapters so the links have somewhere to jump. We replace them one by one. -->
-        <section id="message" class="sec message">
+    <!-- 01 MESSAGE: a speech bubble -->
+    <section id="message" class="sec band message">
       <div class="wrap message-grid">
-
         <div class="m-side">
-          <div class="m-photo-wrap">
-            <div class="m-frame" aria-hidden="true"></div>
-            <div class="m-photo">
-              <img src="media/chairman.jpg" alt="The Chairman" onerror="this.remove()">
-            </div>
+          <div class="m-photo">
+            <img src="media/chairman.jpg" alt="The Chairman" onerror="this.remove()">
           </div>
+          <strong id="m-name"></strong>
+          <span class="m-role">Chairman · 2023–2024</span>
         </div>
 
-        <article class="m-text">
-          <p class="chap"><b>01</b><i></i>A word from the Chairman</p>
-          <svg width="56" height="44" viewBox="0 0 56 44" fill="#F2B33D" aria-hidden="true">
-            <path d="M0 44V26C0 11 8 2 22 0l3 6C16 9 12 14 12 22h10v22zm31 0V26C31 11 39 2 53 0l3 6c-9 3-13 8-13 16h10v22z"/>
-          </svg>
-          <p class="m-opening" id="m-opening"></p>
-          <p class="m-preview" id="m-preview"></p>
-          <div class="m-full" id="m-full"></div>
-          <div class="m-sign">
-            <div class="m-signature">
-              <strong id="m-name"></strong>
-              <span>Chairman, Science Club · <span id="m-term"></span></span>
-            </div>
-            <button type="button" class="btn btn-gold" id="m-toggle"
+        <div>
+          <span class="kick">01 · A word from the Chairman</span>
+          <article class="card bubble">
+            <span class="bubble-tail" aria-hidden="true"></span>
+            <p class="m-opening" id="m-opening"></p>
+            <p class="m-preview" id="m-preview"></p>
+            <div class="m-full" id="m-full"></div>
+            <button type="button" class="btn btn-purple" id="m-toggle"
                     aria-expanded="false" aria-controls="m-full"></button>
-          </div>
-        </article>
-
-      </div>
-    </section>
-        <section id="team" class="sec">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <p class="chap"><b>02</b><i></i>The team</p>
-            <h2 class="h2">Ten heads, five departments, one club.</h2>
-          </div>
-          <p class="sec-intro">Every department had a head on the boys' side and a head on the girls' side. Together they ran the sessions, the exams, the money, the experiments and everything online.</p>
+          </article>
         </div>
-
-        <div class="card chairlady" id="chairlady"></div>
-        <div id="heads"></div>
       </div>
     </section>
-    <section id="achievements" class="temp">03 · Achievements</section>
-    <section id="goals" class="temp">04 · Goals</section>
-    <section id="activities" class="temp">05 · Activities</section>
-    <section id="timeline" class="temp">06 · Timeline</section>
-    <section id="members" class="temp">07 · Members</section>
+
+    <!-- 02 TEAM: every leader gets a club ID pass -->
+    <section id="team" class="sec">
+      <div class="wrap">
+        <div class="team-head">
+          <div>
+            <span class="kick">02 · The team</span>
+            <h2 class="h2">Eleven heads, <span class="mark">five departments</span>, one club.</h2>
+          </div>
+          <div class="side-key">
+            <span class="kick"><span class="swatch boys"></span>Boys’ side</span>
+            <span class="kick"><span class="swatch girls"></span>Girls’ side</span>
+          </div>
+        </div>
+        <div class="leaders" id="leaders"></div>
+        <div class="passes" id="passes"></div>
+      </div>
+    </section>
+
+    <!-- 03 ACHIEVEMENTS: stickers around a Best Club badge -->
+    <section id="achievements" class="sec wins">
+      <div class="wrap wins-grid">
+        <div class="wins-left">
+          <span class="kick">03 · Achievements</span>
+          <div class="badge" id="badge"></div>
+        </div>
+        <div class="stickers" id="stickers"></div>
+      </div>
+    </section>
+
+    <!-- 04 GOALS: colour tiles -->
+    <section id="goals" class="sec">
+      <div class="wrap">
+        <span class="kick">04 · My goals</span>
+        <h2 class="h2">What I promised, <span class="mark">and how it went.</span></h2>
+        <p class="goals-count" id="goals-count"></p>
+        <ol class="goals-grid" id="goals-grid"></ol>
+      </div>
+    </section>
+
+    <!-- TEMPORARY: chapters still to build. We replace them one by one. -->
+    <section id="activities" class="temp">05 · What we did</section>
+    <section id="timeline" class="temp">06 · The year in dates</section>
+    <section id="members" class="temp">07 · The members</section>
     <section id="gallery" class="temp">08 · Photos &amp; videos</section>
   </main>
 
