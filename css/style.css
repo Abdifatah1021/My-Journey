@@ -170,14 +170,14 @@ section[id] { scroll-margin-top: 84px; }
 /* ============ 7. Opening section ============ */
 .hero { position: relative; overflow: hidden; border-bottom: 2px solid var(--ink); }
 
-/* the background photo: dots on top, then a lavender layer that hides part of the photo.
+/* the background photo: dots on top, then a lavender layer that hides part .intro {)of the photo.
    --fade is how much is hidden: 0.6 = 60%, 0.8 = 80% */
 .hero.dots {
   --fade: 0.7;
   background-image:
     radial-gradient(var(--lilac-line) 2px, transparent 2px),
     linear-gradient(rgba(247, 244, 255, var(--fade)), rgba(247, 244, 255, var(--fade))),
-    url("../media/backgrounds/hero.jpg");
+    url("../media/backgrounds/IMG_0331.jpg");
   background-size: 22px 22px, cover, cover;
   background-position: 0 0, center, center;
 }
@@ -494,7 +494,7 @@ section[id] { scroll-margin-top: 84px; }
   background-image:
     radial-gradient(var(--lilac-line) 2px, transparent 2px),
     linear-gradient(rgba(247, 244, 255, var(--fade)), rgba(247, 244, 255, var(--fade))),
-    url("../media/backgrounds/intro.jpg");
+    url("../media/backgrounds/IMG_0331.jpg");
   background-size: 22px 22px, cover, cover;
   background-position: 0 0, center, center;
   transition: opacity 0.5s ease, transform 0.5s ease;
