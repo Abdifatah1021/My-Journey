@@ -14,9 +14,9 @@ const NAV_LINKS = [
 ];
 // Your message. "opening" is shown large; "paragraphs" is the rest, one string per paragraph.
 const MESSAGE = {
-  opening: "Your opening lines go here: the one or two sentences you most want every visitor to read.",
+  opening: "If I could go back in time and experience one chapter of my boarding life all over again, without hesitation, I would choose the days I spent with Scientific Life.",
   paragraphs: [
-    "Paragraph one. Tell the story of the year in your own words: how it started and what you wanted to change.",
+    "When I first became the Chairman of the Science Club, I had many dreams for this club. I wanted us to achieve something different, something meaningful, and something that future generations would remember. But what I never imagined was how much this journey would mean to me personally, and how much it will remain in my heart forever.",
     "Paragraph two. The moments you will never forget, like the night of the first Exhibition or the day we were named Best Club.",
     "Paragraph three. The people you want to thank: the heads, the members, the teachers and everyone behind the scenes.",
     "Final paragraph. What you hope the next Chairman and the members carry on after you.",
@@ -64,13 +64,13 @@ const ACHIEVEMENTS = {
     text: "Named Best Club of the Year: one of the seven Best Club titles in the club's history.",
   },
   others: [
-    { icon: "sparkle", tag: "First ever",    title: "The first Science Exhibition Day & Night",
+    { icon: "star_shine",        tag: "First ever",    title: "The first Science Exhibition Day & Night",
       text: "Planned since 2020 and held for the first time on 21 February 2024: a day of challenges and a night of experiments and awards." },
-    { icon: "medal",   tag: "New tradition", title: "Nobel Prize crowned on stage",
+    { icon: "workspace_premium", tag: "New tradition", title: "Nobel Prize crowned on stage",
       text: "The Scientist of the Year used to be announced at a club session. From this year, the trophy is presented at Exhibition Night." },
-    { icon: "award",   tag: "First ever",    title: "First female Scientist of the Year",
+    { icon: "woman",             tag: "First ever",    title: "First female Scientist of the Year",
       text: "For the first time, a girl won the Nobel Prize, the club's biggest competition." },
-    { icon: "camera",  tag: "On location",   title: "Two documentaries",
+    { icon: "movie",             tag: "On location",   title: "Two documentaries",
       text: "Filmed in December 2023: at the WHO centre in Hargeisa on 18 December, and at Pharo Construction on 27 December." },
   ],
 };

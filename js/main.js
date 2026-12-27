@@ -25,27 +25,7 @@ function gIcon(name, size) {
   return `<span class="material-symbols-rounded" style="font-size: ${size}px" aria-hidden="true">${name}</span>`;
 }
 
-// A realistic 3D icon (Microsoft's free Fluent Emoji), found by the icon name used in data.js
-const REAL_ICONS = {
-  users: "1f465",            // Heads: two people
-  megaphone: "1f4e3",        // Sessions
-  monitor: "1f4bb",          // ICT: a laptop
-  file: "1f4dd",             // Exams: paper and pencil
-  coins: "1f4b0",            // Finance: a money bag
-  flask: "1f9ea",            // Experiments: a test tube
-  trophy: "1f3c6",           // Best Club
-  sparkle: "2728",           // first Exhibition
-  medal: "1f3c5",            // Nobel Prize
-  award: "1f469-200d-1f52c", // first female Scientist of the Year
-  camera: "1f3a5",           // documentaries
-};
 
-function realIcon(name, size) {
-  const code = REAL_ICONS[name];
-  if (!code) return icon(name, size); // no 3D version: use the line icon
-  const src = `https://cdn.jsdelivr.net/npm/@lobehub/fluent-emoji-3d@1.1.0/assets/${code}.webp`;
-  return `<img class="real-icon" src="${src}" alt="" width="${size}" height="${size}" loading="lazy">`;
-}
 
 // ---------- 2. Navbar links from data.js ----------
 const navLinks = document.getElementById("nav-links");
@@ -106,10 +86,6 @@ messageToggle.addEventListener("click", () => {
 
 // ---------- 6. The team: one ID pass per leader ----------
 
-// The department's 3D icon on a small white tile
-function deptIcon(dept) {
-  return `<span class="dept-tile">${realIcon(dept.icon, 36)}</span>`;
-}
 
 // One pass. "person" needs name and photo; the rest describes the pass.
 function pass({ person, division, position, side, corner, big, tilt }) {
@@ -156,7 +132,8 @@ document.getElementById("passes").innerHTML = order
     const dept = DEPARTMENTS[key];
     const boy = HEADS.boys.find((head) => head.dept === key);
     const girl = HEADS.girls.find((head) => head.dept === key);
-    const common = { division: dept.name, position: "Head of " + dept.name, corner: deptIcon(dept) };
+    const common = { division: dept.name, position: "Head of " + dept.name,
+                     corner: `<span class="pass-brand" style="font-size: 12px">2023–2024</span>` };
     return [
       pass({ ...common, person: boy, side: "boys", tilt: tilts[i * 2] }),
       pass({ ...common, person: girl, side: "girls", tilt: tilts[i * 2 + 1] }),
@@ -168,7 +145,7 @@ document.getElementById("passes").innerHTML = order
 const best = ACHIEVEMENTS.main;
 
 document.getElementById("badge").innerHTML = `
-  ${realIcon("trophy", 96)}
+  ${gIcon("trophy", 96)}
   <strong>${best.title}</strong>
   <span>of the Year · ${best.date}</span>`;
 
@@ -178,7 +155,7 @@ const stickerTilts = ["-2deg", "1.5deg", "2deg", "-1.5deg"];
 document.getElementById("stickers").innerHTML = ACHIEVEMENTS.others
   .map((item, i) => `
     <article class="card sticker" style="background: ${stickerColours[i]}; --tilt: ${stickerTilts[i]}">
-      ${realIcon(item.icon, 52)}
+      <span class="sticker-icon">${gIcon(item.icon, 30)}</span>
       <h3>${item.title}</h3>
       <p>${item.text}</p>
     </article>`)
@@ -338,3 +315,14 @@ actFilter.addEventListener("click", (event) => {
 });
 
 showActivities("All");
+
+
+// ---------- 11. Navbar: see-through over the photo, solid after scrolling ----------
+const nav = document.querySelector(".nav");
+
+function updateNav() {
+  nav.classList.toggle("scrolled", window.scrollY > 20);
+}
+
+window.addEventListener("scroll", updateNav, { passive: true });
+updateNav();
