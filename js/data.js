@@ -94,3 +94,15 @@ const STATUS_LABELS = {
   part: "Partly done",
   next: "For the next team",
 };
+// What the club did. "kind" is Compete, Care or Share (used by the filter buttons).
+// "icon" is the name of a Google icon: find more at fonts.google.com/icons
+const ACTIVITIES = [
+  { name: "Exhibition Day & Night",    kind: "Share",   icon: "star_shine",       text: "Challenges by day, experiments and awards by night." },
+  { name: "Nobel Prize",               kind: "Compete", icon: "trophy",           text: "Five stages, from an invention to a documentary." },
+  { name: "Master of Genius",          kind: "Compete", icon: "psychology",       text: "Four rounds in biology, chemistry, physics or maths." },
+  { name: "Science Supervision Award", kind: "Compete", icon: "planet",           text: "A space-themed physics and maths challenge." },
+  { name: "Doctor of the Season",      kind: "Care",    icon: "stethoscope",      text: "Six stages, with a lesson from the clinic doctor." },
+  { name: "Anti-Cholesterol Day",      kind: "Care",    icon: "cardiology",       text: "Health checks and advice for the whole school." },
+  { name: "First Aid on Olympic Day",  kind: "Care",    icon: "medical_services", text: "Members on duty for every injury on sports day." },
+  { name: "Two documentaries",         kind: "Share",   icon: "movie",            text: "Filmed at the WHO centre and Pharo Construction." },
+];

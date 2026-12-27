@@ -20,6 +20,11 @@ function photoOrInitials(photo, name, focus) {
   return `<span class="initials">${initials(name)}</span>`;
 }
 
+// An icon from Google's Material Symbols, by its name (fonts.google.com/icons)
+function gIcon(name, size) {
+  return `<span class="material-symbols-rounded" style="font-size: ${size}px" aria-hidden="true">${name}</span>`;
+}
+
 // A realistic 3D icon (Microsoft's free Fluent Emoji), found by the icon name used in data.js
 const REAL_ICONS = {
   users: "1f465",            // Heads: two people
@@ -296,3 +301,40 @@ if (!seenIntro || location.search.includes("intro")) {
   document.body.classList.add("no-scroll");
   playIntro();
 }
+// ---------- 10. Activities: filter buttons and cards ----------
+const blobColours = ["#C4B0FF", "#FFD86B", "#9EC0FF", "#FFB3B3"];
+const actFilter = document.getElementById("act-filter");
+const actsBox = document.getElementById("acts");
+
+// Draw the cards; "kind" is "All", "Compete", "Care" or "Share"
+function showActivities(kind) {
+  actsBox.innerHTML = ACTIVITIES
+    .filter((act) => kind === "All" || act.kind === kind)
+    .map((act, i) => `
+      <article class="card act" style="animation-delay: ${i * 0.06}s">
+        <span class="act-blob" style="background: ${blobColours[ACTIVITIES.indexOf(act) % 4]}">${gIcon(act.icon, 36)}</span>
+        <span class="act-kind">${act.kind}</span>
+        <h3>${act.name}</h3>
+        <p>${act.text}</p>
+      </article>`)
+    .join("");
+
+  // light up the button that was picked
+  actFilter.querySelectorAll(".chip").forEach((chip) => {
+    const on = chip.dataset.kind === kind;
+    chip.classList.toggle("active", on);
+    chip.setAttribute("aria-pressed", on);
+  });
+}
+
+// One button per kind, plus "All"
+actFilter.innerHTML = ["All", "Compete", "Care", "Share"]
+  .map((kind) => `<button class="chip" type="button" data-kind="${kind}">${kind}</button>`)
+  .join("");
+
+actFilter.addEventListener("click", (event) => {
+  const chip = event.target.closest(".chip");
+  if (chip) showActivities(chip.dataset.kind);
+});
+
+showActivities("All");
