@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My journey · Science Club 2023–2024</title>
+  <title>2023–2024</title>
 
   <!-- Fonts from Google Fonts: Fredoka for headings, Nunito for text -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -211,7 +211,27 @@
         <div class="cal" id="cal"></div>
       </div>
     </section>
-    <section id="members" class="temp">07 · The members</section>
+    <!-- 07 MEMBERS: polaroids with tape; tap one to see it bigger -->
+    <section id="members" class="sec dots">
+      <div class="wrap">
+        <span class="kick">07 · The members</span>
+        <h2 class="h2">The people <span class="mark">I’ll remember.</span></h2>
+        <div class="polaroids" id="polaroids"></div>
+      </div>
+    </section>
+
+    <!-- The window that opens over the page -->
+    <div class="story" id="story" hidden>
+      <div class="story-card card" role="dialog" aria-modal="true" aria-labelledby="story-name">
+        <button class="story-close" id="story-close" type="button" aria-label="Close">✕</button>
+        <div class="story-photo" id="story-photo"></div>
+        <div class="story-text">
+          <span class="story-form" id="story-form"></span>
+          <h3 id="story-name"></h3>
+          <p class="story-nick" id="story-nick"></p>
+        </div>
+      </div>
+    </div>
     <section id="gallery" class="temp">08 · Photos &amp; videos</section>
   </main>
 

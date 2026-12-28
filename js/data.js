@@ -125,3 +125,16 @@ const DATES = [
   { day: 26, month: 7,  title: "Best Club of the Year", big: true },
   { day: 23, month: 12, title: "A new Chairman, and a legacy", big: true },
 ];
+
+
+// The members: name, nickname, form and photo.
+// Put the photos in media/members/ and write the name exactly as the file is called.
+// Leave photo: "" and the member's initials show instead.
+const MEMBERS = [
+  { name: "Member name", nickname: "Nickname", form: "Form 4", photo: "" },
+  { name: "Member name", nickname: "Nickname", form: "Form 4", photo: "" },
+  { name: "Member name", nickname: "Nickname", form: "Form 3", photo: "" },
+  { name: "Member name", nickname: "Nickname", form: "Form 3", photo: "" },
+  { name: "Member name", nickname: "Nickname", form: "Form 2", photo: "" },
+  { name: "Member name", nickname: "Nickname", form: "Form 2", photo: "" },
+];

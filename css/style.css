@@ -463,6 +463,86 @@ section[id] { scroll-margin-top: 84px; }
 @media (max-width: 1100px) { .cal { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 560px)  { .cal { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .month { padding: 12px; } }
 
+/* ============ 11d. Members: polaroids and the photo window ============ */
+#members { border-top: 2px solid var(--ink); }
+
+.polaroids { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 30px 20px; margin-top: 44px; }
+.polaroid {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 10px 10px 16px;
+  border: 2px solid var(--ink);
+  background: var(--white);
+  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.polaroid:hover, .polaroid:focus-visible { transform: rotate(0deg) translate(-3px, -3px) scale(1.03); box-shadow: 7px 7px 0 var(--ink); }
+
+/* the strip of tape on top */
+.tape { position: absolute; left: 50%; top: -12px; width: 62px; height: 22px; margin-left: -31px; opacity: 0.85; transform: rotate(-4deg); }
+
+.polaroid-photo { display: grid; place-items: center; aspect-ratio: 1 / 1; overflow: hidden; background: var(--lilac); }
+.polaroid-photo img.face { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.polaroid-photo .initials, .story-photo .initials { font-family: var(--font-display); font-weight: 700; font-size: 34px; color: var(--purple-deep); }
+.polaroid strong { display: block; margin-top: 10px; font-family: var(--font-display); font-size: 15px; line-height: 1.2; }
+.polaroid .nick { display: block; margin: 2px 0 4px; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+.polaroid small { font-size: 12px; font-weight: 700; color: var(--purple); }
+
+/* the window with the big photo */
+.story { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; background: rgba(21, 18, 61, 0.55); }
+.story[hidden] { display: none; }
+.story-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 28px;
+  align-items: center;
+  width: min(720px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  padding: 26px;
+  animation: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes pop { from { opacity: 0; transform: scale(0.85) rotate(-2deg); } to { opacity: 1; transform: none; } }
+
+.story-photo { display: grid; place-items: center; aspect-ratio: 4 / 5; overflow: hidden; border: 2px solid var(--ink); border-radius: 16px; background: var(--lilac); }
+.story-photo img.face { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.story-photo .initials { font-size: 64px; }
+
+.story-form { font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--purple); }
+.story-text h3 { margin: 6px 0 0; font-family: var(--font-display); font-size: 32px; line-height: 1.1; }
+.story-nick { margin: 6px 0 0; font-size: 20px; font-style: italic; font-weight: 700; color: var(--purple); }
+
+.story-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+@media (max-width: 1100px) { .polaroids { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  .polaroids { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; }
+  .story-card { grid-template-columns: 1fr; gap: 18px; padding: 20px; }
+  .story-photo { width: 220px; }
+  .story-text h3 { font-size: 26px; }
+}
+
 /* ============ TEMPORARY: chapters not built yet (delete one by one) ============ */
 .temp {
   min-height: 50vh;

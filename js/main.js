@@ -350,3 +350,58 @@ document.getElementById("cal").innerHTML = MONTHS
       </article>`;
   })
   .join("");
+
+
+// ---------- 13. Members: polaroids, and a bigger view when tapped ----------
+const tapes = ["#F7C531", "#C4B0FF", "#9EC0FF", "#FFB3B3"];
+const memberTilts = ["-3deg", "2deg", "-1deg", "3deg", "-2deg", "1deg"];
+
+document.getElementById("polaroids").innerHTML = MEMBERS
+  .map((m, i) => `
+    <button class="polaroid" type="button" data-index="${i}" style="--tilt: ${memberTilts[i % 6]}">
+      <span class="tape" style="background: ${tapes[i % 4]}"></span>
+      <span class="polaroid-photo">${photoOrInitials(m.photo, m.name, m.focus)}</span>
+      <strong>${m.name}</strong>
+      ${m.nickname ? `<em class="nick">“${m.nickname}”</em>` : ""}
+      <small>${m.form}</small>
+    </button>`)
+  .join("");
+
+const story = document.getElementById("story");
+let lastPolaroid = null;
+
+function openStory(i) {
+  const m = MEMBERS[i];
+  document.getElementById("story-photo").innerHTML = photoOrInitials(m.photo, m.name, m.focus);
+  document.getElementById("story-form").textContent = m.form;
+  document.getElementById("story-name").textContent = m.name;
+  document.getElementById("story-nick").textContent = m.nickname ? `“${m.nickname}”` : "";
+  story.hidden = false;
+  document.body.classList.add("no-scroll");
+  document.getElementById("story-close").focus();
+}
+
+function closeStory() {
+  story.hidden = true;
+  document.body.classList.remove("no-scroll");
+  if (lastPolaroid) lastPolaroid.focus(); // back to the photo that was tapped
+}
+
+document.getElementById("polaroids").addEventListener("click", (event) => {
+  const polaroid = event.target.closest(".polaroid");
+  if (!polaroid) return;
+  lastPolaroid = polaroid;
+  openStory(Number(polaroid.dataset.index));
+});
+
+document.getElementById("story-close").addEventListener("click", closeStory);
+
+// tap the dark area outside the card to close it
+story.addEventListener("click", (event) => {
+  if (event.target === story) closeStory();
+});
+
+// the Esc key closes it too
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !story.hidden) closeStory();
+});
