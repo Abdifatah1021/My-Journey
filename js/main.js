@@ -326,3 +326,27 @@ function updateNav() {
 
 window.addEventListener("scroll", updateNav, { passive: true });
 updateNav();
+
+
+// ---------- 12. Calendar: one tile per month ----------
+document.getElementById("cal").innerHTML = MONTHS
+  .map((name, i) => {
+    const days = DATES.filter((d) => d.month === i);
+    const big = days.some((d) => d.big);
+    const kind = big ? "big" : days.length === 0 ? "empty" : "";
+
+    const list = days.length === 0
+      ? `<p>No big day</p>`
+      : days.map((d) => `
+          <div class="day">
+            <span class="day-num ${d.big ? "big" : ""}">${d.day}</span>
+            <span>${d.title}</span>
+          </div>`).join("");
+
+    return `
+      <article class="card month ${kind}" style="animation-delay: ${i * 0.04}s">
+        <h3>${name}</h3>
+        ${list}
+      </article>`;
+  })
+  .join("");

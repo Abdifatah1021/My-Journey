@@ -106,3 +106,22 @@ const ACTIVITIES = [
   { name: "First Aid on Olympic Day",  kind: "Care",    icon: "medical_services", text: "Members on duty for every injury on sports day." },
   { name: "Two documentaries",         kind: "Share",   icon: "movie",            text: "Filmed at the WHO centre and Pharo Construction." },
 ];
+
+
+// The year in dates. "month" counts from 0: 0 = Aug 2023, 1 = Sep … 12 = Aug 2024.
+// "big: true" makes that month's tile purple.
+const MONTHS = ["Aug 2023", "Sep", "Oct", "Nov", "Dec", "Jan 2024", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug 2024"];
+
+const DATES = [
+  { day: 21, month: 0,  title: "Announced as the new Chairman", big: true },
+  { day: 4,  month: 2,  title: "Orientation for the new Form students" },
+  { day: 16, month: 3,  title: "The first academic session" },
+  { day: 25, month: 3,  title: "New members joined" },
+  { day: 18, month: 4,  title: "Documentary at the WHO centre, Hargeisa" },
+  { day: 27, month: 4,  title: "Documentary at Pharo Construction" },
+  { day: 9,  month: 6,  title: "The Junior Session" },
+  { day: 21, month: 6,  title: "The first Exhibition Day & Night", big: true },
+  { day: 29, month: 6,  title: "The Form 4 farewell" },
+  { day: 26, month: 7,  title: "Best Club of the Year", big: true },
+  { day: 23, month: 12, title: "A new Chairman, and a legacy", big: true },
+];

@@ -428,6 +428,41 @@ section[id] { scroll-margin-top: 84px; }
 .goal p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
 .goals-count { margin: 12px 0 0; font-weight: 700; color: var(--muted); }
 
+/* ============ 11c. Calendar: 13 month tiles ============ */
+.cal { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.month { min-height: 150px; padding: 16px; animation: rise 0.5s ease both; }
+.month h3 { margin: 0 0 10px; font-family: var(--font-display); font-size: 19px; }
+
+/* a month with nothing in it: faded, no shadow */
+.month.empty { background: #F0EBFF; color: #9A94C4; border-color: #C4B0FF; box-shadow: none; }
+.month.empty p { margin: 0; font-size: 13px; font-weight: 700; }
+
+/* a month with a big day: purple */
+.month.big { background: var(--purple); color: var(--white); }
+
+.day { display: flex; gap: 10px; align-items: flex-start; margin-top: 8px; }
+.day-num {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--lilac);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  transition: transform 0.2s ease;
+}
+.day-num.big { background: var(--yellow); }
+.day span:last-child { font-size: 13px; font-weight: 700; line-height: 1.3; }
+.day:hover .day-num { transform: rotate(-8deg) scale(1.12); }
+
+@media (max-width: 1100px) { .cal { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px)  { .cal { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .month { padding: 12px; } }
+
 /* ============ TEMPORARY: chapters not built yet (delete one by one) ============ */
 .temp {
   min-height: 50vh;
