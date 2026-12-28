@@ -356,16 +356,46 @@ document.getElementById("cal").innerHTML = MONTHS
 const tapes = ["#F7C531", "#C4B0FF", "#9EC0FF", "#FFB3B3"];
 const memberTilts = ["-3deg", "2deg", "-1deg", "3deg", "-2deg", "1deg"];
 
-document.getElementById("polaroids").innerHTML = MEMBERS
-  .map((m, i) => `
-    <button class="polaroid" type="button" data-index="${i}" style="--tilt: ${memberTilts[i % 6]}">
-      <span class="tape" style="background: ${tapes[i % 4]}"></span>
-      <span class="polaroid-photo">${photoOrInitials(m.photo, m.name, m.focus)}</span>
-      <strong>${m.name}</strong>
-      ${m.nickname ? `<em class="nick">“${m.nickname}”</em>` : ""}
-      <small>${m.form}</small>
-    </button>`)
+const formFilter = document.getElementById("form-filter");
+const polaroidsBox = document.getElementById("polaroids");
+
+// Draw the polaroids; "form" is "All", "Form 1", "Form 2", "Form 3" or "Form 4"
+function showMembers(form) {
+  const list = MEMBERS.filter((m) => form === "All" || m.form === form);
+
+  polaroidsBox.innerHTML = list.length === 0
+    ? `<p class="members-empty">No members from ${form} yet.</p>`
+    : list.map((m) => {
+        const i = MEMBERS.indexOf(m); // the member's place in the full list
+        return `
+          <button class="polaroid" type="button" data-index="${i}" style="--tilt: ${memberTilts[i % 6]}">
+            <span class="tape" style="background: ${tapes[i % 4]}"></span>
+            <span class="polaroid-photo">${photoOrInitials(m.photo, m.name, m.focus)}</span>
+            <strong>${m.name}</strong>
+            ${m.nickname ? `<em class="nick">“${m.nickname}”</em>` : ""}
+            <small>${m.form}</small>
+          </button>`;
+      }).join("");
+
+  // light up the button that was picked
+  formFilter.querySelectorAll(".chip").forEach((chip) => {
+    const on = chip.dataset.form === form;
+    chip.classList.toggle("active", on);
+    chip.setAttribute("aria-pressed", on);
+  });
+}
+
+// One button per form, plus "All"
+formFilter.innerHTML = ["All", "Form 1", "Form 2", "Form 3", "Form 4"]
+  .map((form) => `<button class="chip" type="button" data-form="${form}">${form}</button>`)
   .join("");
+
+formFilter.addEventListener("click", (event) => {
+  const chip = event.target.closest(".chip");
+  if (chip) showMembers(chip.dataset.form);
+});
+
+showMembers("All");
 
 const story = document.getElementById("story");
 let lastPolaroid = null;

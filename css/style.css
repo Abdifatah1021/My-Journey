@@ -466,7 +466,8 @@ section[id] { scroll-margin-top: 84px; }
 /* ============ 11d. Members: polaroids and the photo window ============ */
 #members { border-top: 2px solid var(--ink); }
 
-.polaroids { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 30px 20px; margin-top: 44px; }
+.polaroids { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 30px 20px; margin-top: 40px; }
+.members-empty { grid-column: 1 / -1; margin: 0; font-weight: 700; color: var(--muted); }
 .polaroid {
   position: relative;
   display: block;
