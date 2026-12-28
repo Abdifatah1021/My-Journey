@@ -358,14 +358,19 @@ const memberTilts = ["-3deg", "2deg", "-1deg", "3deg", "-2deg", "1deg"];
 
 const formFilter = document.getElementById("form-filter");
 const polaroidsBox = document.getElementById("polaroids");
+const moreButton = document.getElementById("members-more");
+const FIRST_SHOWN = 6;      // how many members show before "View all"
+let currentForm = "All";
+let showingAll = false;
 
-// Draw the polaroids; "form" is "All", "Form 1", "Form 2", "Form 3" or "Form 4"
-function showMembers(form) {
-  const list = MEMBERS.filter((m) => form === "All" || m.form === form);
+// Draw the polaroids for the form that is picked
+function showMembers() {
+  const list = MEMBERS.filter((m) => currentForm === "All" || m.form === currentForm);
+  const shown = showingAll ? list : list.slice(0, FIRST_SHOWN);
 
   polaroidsBox.innerHTML = list.length === 0
-    ? `<p class="members-empty">No members from ${form} yet.</p>`
-    : list.map((m) => {
+    ? `<p class="members-empty">No members from ${currentForm} yet.</p>`
+    : shown.map((m) => {
         const i = MEMBERS.indexOf(m); // the member's place in the full list
         return `
           <button class="polaroid" type="button" data-index="${i}" style="--tilt: ${memberTilts[i % 6]}">
@@ -377,9 +382,13 @@ function showMembers(form) {
           </button>`;
       }).join("");
 
-  // light up the button that was picked
+  // the "View all" button: only when there are more members than FIRST_SHOWN
+  moreButton.hidden = list.length <= FIRST_SHOWN;
+  moreButton.textContent = showingAll ? "Show less" : `View all (${list.length})`;
+
+  // light up the form button that was picked
   formFilter.querySelectorAll(".chip").forEach((chip) => {
-    const on = chip.dataset.form === form;
+    const on = chip.dataset.form === currentForm;
     chip.classList.toggle("active", on);
     chip.setAttribute("aria-pressed", on);
   });
@@ -392,10 +401,19 @@ formFilter.innerHTML = ["All", "Form 1", "Form 2", "Form 3", "Form 4"]
 
 formFilter.addEventListener("click", (event) => {
   const chip = event.target.closest(".chip");
-  if (chip) showMembers(chip.dataset.form);
+  if (!chip) return;
+  currentForm = chip.dataset.form;
+  showingAll = false; // a new form starts with the first 6 again
+  showMembers();
 });
 
-showMembers("All");
+moreButton.addEventListener("click", () => {
+  showingAll = !showingAll; // switch between "all" and "first 6"
+  showMembers();
+  if (!showingAll) document.getElementById("members").scrollIntoView({ behavior: "smooth" });
+});
+
+showMembers();
 
 const story = document.getElementById("story");
 let lastPolaroid = null;

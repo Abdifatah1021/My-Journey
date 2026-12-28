@@ -468,6 +468,8 @@ section[id] { scroll-margin-top: 84px; }
 
 .polaroids { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 30px 20px; margin-top: 40px; }
 .members-empty { grid-column: 1 / -1; margin: 0; font-weight: 700; color: var(--muted); }
+.members-more { display: flex; justify-content: center; margin-top: 36px; }
+#members-more[hidden] { display: none; }
 .polaroid {
   position: relative;
   display: block;
